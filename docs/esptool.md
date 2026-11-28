@@ -28,15 +28,15 @@ To flash new firmware to the ESP-01, it is necessary to first boot to its bootlo
 
 ## Flash firmware with esptool.py
 
-Esptool.py can be installed from PyPI using `pip`:
+Install esptool from PyPI using `pip`:
 
     pip install esptool
 
-With esptool.py installed, first confirm that you can communicate with the ESP-01. If you are using a Raspberry Pi, use the primary UART, `/dev/serial0`:
+With esptool installed, first confirm that you can communicate with the ESP-01. If you are using a Raspberry Pi, use the primary UART, `/dev/serial0`:
 
-    esptool.py --port /dev/serial0 chip_id
+    esptool --port /dev/serial0 chip-id
 
-You should see something like this:
+For example, esptool 4.8.1 reported:
 
     esptool.py v4.8.1
     Serial port /dev/serial0
@@ -58,11 +58,16 @@ You should see something like this:
 
 If you see an error, ensure the ESP-01 is in bootloader mode.
 
-Now it's time to flash the new firmware. First build or download the firmware image, `ESP01Firmware.bin`. Then write it to the ESP-01:
+Extract `ESP01Firmware.ino.bin` from the release ZIP. On a Raspberry Pi, write
+the image at address `0x0000` using the primary UART:
 
-    esptool.py --port /dev/serial0 write_flash 0x0000 ESP01Firmware.bin
+    esptool --port /dev/serial0 write-flash 0x0000 ESP01Firmware.ino.bin
 
-You should see something like this:
+If you built the firmware yourself, substitute your build output (for example,
+`build/ESP01Firmware.bin`). If you use a different UART, substitute its serial
+port for `/dev/serial0`.
+
+For example, esptool 4.8.1 reported:
 
     esptool.py v4.8.1
     Serial port /dev/serial0

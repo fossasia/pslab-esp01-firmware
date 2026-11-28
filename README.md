@@ -31,20 +31,39 @@ The PSLab is a fully open source device, and FOSSASIA provides a complete hardwa
   [PSLab Mailing List](https://groups.google.com/forum/#!forum/pslab-fossasia).
 
 
-## Prerequisites
-The following tools are required to build and flash the firmware:
+## Install the released firmware
 
-### Hardware
+1. Open the [latest ESP-01 firmware release](https://github.com/fossasia/pslab-esp01-firmware/releases/latest).
+   Download the `ESP01Firmware_*.zip` asset and extract `ESP01Firmware.ino.bin`.
+2. Power the ESP-01 at 3.3 V and connect it to a UART with 3.3 V logic, such as a
+   USB-to-UART adapter. Hold GPIO0 low while resetting the ESP-01 to enter its
+   serial bootloader.
+3. Follow the [esptool flashing instructions](docs/esptool.md#flash-firmware-with-esptoolpy)
+   using your UART's serial port. Those instructions use a Raspberry Pi as an
+   example. The release binary does not require an Arduino or the Arduino IDE.
+4. [Prepare the PSLab board](#preparing-the-pslab-board) to communicate with the
+   flashed ESP-01.
+
+To compile the firmware yourself, use the Arduino IDE steps below or
+[build without the Arduino IDE](#building-without-arduino-ide).
+
+## Building and flashing with the Arduino IDE
+
+### Prerequisites
+
+The following tools are for the Arduino UNO and Arduino IDE workflow:
+
+#### Hardware
 
 - **Arduino UNO** (with USB cable): This will act as a bridge to program the ESP01 chip.
 - **Jumper wires**: For connecting the ESP-01 to the Arduino UNO.
 - **Resistors** (Optional): Useful for logic level conversion to protect the ESP01 from higher voltage signals.
 - **Breadboard** (Optional): For convenient and secure connections.
 
-### Software
+#### Software
 - **Arduino IDE**: The development environment for writing and uploading firmware to the ESP01.
 
-## Preparing the IDE
+### Preparing the IDE
 
 Before flashing the firmware to the ESP-01, you need to set up the Arduino IDE with the required boards and libraries. Follow these steps:
 
@@ -64,7 +83,7 @@ Before flashing the firmware to the ESP-01, you need to set up the Arduino IDE w
 
 Once these steps are completed, the Arduino IDE is ready to program the ESP-01 chip.
 
-## Preparing the Board
+### Preparing the Board
 
 Before proceeding with flashing the firmware, it's important to upload a bare minimum sketch to the Arduino UNO. This ensures the board is in a known state and can act as a bridge for programming the ESP01.
 
@@ -79,7 +98,7 @@ Follow these steps:
 
 This process ensures that the Arduino UNO is ready to act as a programmer for the ESP-01 chip.
 
-## Making the Connections
+### Making the Connections
 
 To program the ESP-01 chip using the Arduino UNO, establish the following connections:
 
@@ -94,13 +113,13 @@ To program the ESP-01 chip using the Arduino UNO, establish the following connec
 | 3.3 V       | CH_PD or CH_EN  |
 | GND         | RESET           |
 
-### Additional Notes:
+#### Additional Notes
 
 - All Ground pins from UNO and ESP-01 are common.
 - 3.3 V connections are common from UNO.
 - The RX pin connection between the UNO and the ESP-01 should be made through a voltage divider, since the ESP-01 operates on a 3.3 V logic level and receiving 5 V logic level from the UNO could damage it. A simple 3.3V voltage divider can be made very conveniently using two resistors (10K and 20K).
 
-## Flashing the Firmware
+### Flashing the Firmware
 
 To flash the firmware onto your ESP01 chip using the Arduino IDE, follow these steps:
 
