@@ -34,7 +34,9 @@ The PSLab is a fully open source device, and FOSSASIA provides a complete hardwa
 ## Install the released firmware
 
 1. Open the [latest ESP-01 firmware release](https://github.com/fossasia/pslab-esp01-firmware/releases/latest).
-   Download the `ESP01Firmware_*.zip` asset and extract `ESP01Firmware.ino.bin`.
+   Download the firmware ZIP from **Assets**, not a source code archive, and
+   extract `ESP01Firmware.ino.bin`. The published v0.2.0 archive is
+   `ESP01Firmware_v0.2.0.zip`; the release workflow uploads `ESP01Firmware.zip`.
 2. Power the ESP-01 at 3.3 V and connect it to a UART with 3.3 V logic, such as a
    USB-to-UART adapter. Hold GPIO0 low while resetting the ESP-01 to enter its
    serial bootloader.
