@@ -38,8 +38,8 @@ The PSLab is a fully open source device, and FOSSASIA provides a complete hardwa
    extract `ESP01Firmware.ino.bin`. The published v0.2.0 archive is
    `ESP01Firmware_v0.2.0.zip`; the release workflow uploads `ESP01Firmware.zip`.
 2. Power the ESP-01 at 3.3 V and connect it to a UART with 3.3 V logic, such as a
-   USB-to-UART adapter. Hold GPIO0 low while resetting the ESP-01 to enter its
-   serial bootloader.
+   USB-to-UART adapter. Use a common ground and hold CH_PD (EN) at 3.3 V.
+   Hold GPIO0 low while resetting the ESP-01 to enter its serial bootloader.
 3. Follow the [esptool flashing instructions](docs/esptool.md#flash-firmware-with-esptoolpy)
    using your UART's serial port. Those instructions use a Raspberry Pi as an
    example. The release binary does not require an Arduino or the Arduino IDE.
