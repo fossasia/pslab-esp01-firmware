@@ -20,11 +20,11 @@ With the RPi's Linux console disabled, connect the ESP-01 to the RPi per the fol
 | Ground            | GND             |
 | Ground            | GPIO_0          |
 | 3V3 power         | CH_PD or CH_EN  |
-| Ground            | RESET           |
+| Momentary ground  | RESET           |
 
 ## Enter ESP-01 bootloader
 
-To flash new firmware to the ESP-01, it is necessary to first boot to its bootloader. With the ESP-01's GPIO_0 pin pulled low, reset the ESP-01 by briefly pulling its RESET pin high. This causes the ESP-01 to enter bootloader mode.
+To flash new firmware to the ESP-01, it is necessary to first boot to its bootloader. Hold GPIO_0 low, briefly pull RESET to ground, then release RESET while keeping GPIO_0 low. RESET is active low, so it must not remain tied to ground.
 
 ## Flash firmware with esptool.py
 
