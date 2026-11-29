@@ -42,7 +42,8 @@ On Windows, you can run the virtual environment's tools directly from PowerShell
 
 Keep the environment active on Linux. On Windows, use
 `.\.venv\Scripts\esptool.exe` in place of `esptool` and substitute your COM port
-for `/dev/serial0`.
+for `/dev/serial0`. Keep using the directory where you created `.venv`,
+and pass the full image path if it was extracted elsewhere.
 
 With esptool installed, first confirm that you can communicate with the ESP-01. If you are using a Raspberry Pi, use the primary UART, `/dev/serial0`:
 
@@ -79,7 +80,8 @@ On a Raspberry Pi, write the image at address `0x0000` using the primary UART:
 
 If you built the firmware yourself, substitute your build output (for example,
 `build/ESP01Firmware.bin`). If you use a different UART, substitute its serial
-port for `/dev/serial0`.
+port for `/dev/serial0`. Keep using the directory where you created `.venv`,
+and pass the full image path if it was extracted elsewhere.
 
 Older esptool 4.8.1 output is shown for reference. The commands above use
 esptool 5, so current output may differ:
