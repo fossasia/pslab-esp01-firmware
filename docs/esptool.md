@@ -80,8 +80,7 @@ On a Raspberry Pi, write the image at address `0x0000` using the primary UART:
 
 If you built the firmware yourself, substitute your build output (for example,
 `build/ESP01Firmware.bin`). If you use a different UART, substitute its serial
-port for `/dev/serial0`. Keep using the directory where you created `.venv`,
-and pass the full image path if it was extracted elsewhere.
+port for `/dev/serial0`.
 
 Older esptool 4.8.1 output is shown for reference. The commands above use
 esptool 5, so current output may differ:
