@@ -35,7 +35,14 @@ Raspberry Pi OS and other Linux systems, install it in a virtual environment:
     . .venv/bin/activate
     python -m pip install "esptool>=5,<6"
 
-Keep the environment active while running the esptool commands below.
+On Windows, you can run the virtual environment's tools directly from PowerShell:
+
+    py -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install "esptool>=5,<6"
+
+Keep the environment active on Linux. On Windows, use
+`.\.venv\Scripts\esptool.exe` in place of `esptool` and substitute your COM port
+for `/dev/serial0`.
 
 With esptool installed, first confirm that you can communicate with the ESP-01. If you are using a Raspberry Pi, use the primary UART, `/dev/serial0`:
 
@@ -64,8 +71,9 @@ esptool 5, so current output may differ:
 
 If you see an error, ensure the ESP-01 is in bootloader mode.
 
-Extract `ESP01Firmware.ino.bin` from the release ZIP. On a Raspberry Pi, write
-the image at address `0x0000` using the primary UART:
+Extract `ESP01Firmware.ino.bin` from the release ZIP. Run the command from the
+extraction directory, or replace the filename with the full path to the image.
+On a Raspberry Pi, write the image at address `0x0000` using the primary UART:
 
     esptool --port /dev/serial0 write-flash 0x0000 ESP01Firmware.ino.bin
 
