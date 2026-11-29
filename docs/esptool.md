@@ -74,6 +74,7 @@ If you see an error, ensure the ESP-01 is in bootloader mode.
 
 Extract `ESP01Firmware.ino.bin` from the release ZIP. Run the command from the
 extraction directory, or replace the filename with the full path to the image.
+Put the full path in double quotes if it contains spaces.
 On a Raspberry Pi, write the image at address `0x0000` using the primary UART:
 
     esptool --port /dev/serial0 write-flash 0x0000 ESP01Firmware.ino.bin
